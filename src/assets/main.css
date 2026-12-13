@@ -1,0 +1,118 @@
+/* Globálne štýly – farby podľa slovenskej vlajky */
+:root {
+  --blue: #0b4ea2;
+  --blue-dark: #083b7a;
+  --blue-light: #eef3fa;
+  --red: #c8102e;
+  --red-light: #fbeef0;
+  --green: #2e7d32;
+  --green-light: #edf6ee;
+  --text: #222;
+  --muted: #666;
+  --border: #d6d9de;
+  --bg: #f4f4f2;
+  --radius: 4px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.3rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+a {
+  color: var(--blue);
+}
+
+.container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.container--narrow {
+  max-width: 720px;
+}
+
+.page-title {
+  margin: 0 0 0.25rem;
+}
+
+.page-subtitle {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+}
+
+.section-title {
+  margin: 2rem 0 0.75rem;
+}
+
+.box {
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.box > h2:first-child {
+  margin-top: 0;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.grid--3 {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.grid--stats {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .grid--stats {
+    grid-template-columns: 1fr;
+  }
+}
