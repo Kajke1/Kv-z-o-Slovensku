@@ -1,4 +1,3 @@
-// Store pre práve prebiehajúci kvíz
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { prepareQuestions, getCategoryById } from '@/services/quizService'
@@ -6,17 +5,14 @@ import { usePlayerStore } from './playerStore'
 import { useResultsStore } from './resultsStore'
 
 export const useQuizStore = defineStore('quiz', () => {
-  // --- state ---
   const categoryId = ref(null)
   const questions = ref([])
   const currentIndex = ref(0)
-  // pole odpovedí hráča: { questionId, selected (index alebo null pri vypršaní času), correct (boolean) }
   const answers = ref([])
   const startedAt = ref(null)
-  const status = ref('idle') // 'idle' | 'playing' | 'finished'
+  const status = ref('idle')
   const lastResultId = ref(null)
 
-  // --- getters ---
   const category = computed(() => getCategoryById(categoryId.value))
   const currentQuestion = computed(() => questions.value[currentIndex.value] ?? null)
   const totalQuestions = computed(() => questions.value.length)
@@ -28,7 +24,6 @@ export const useQuizStore = defineStore('quiz', () => {
     totalQuestions.value === 0 ? 0 : Math.round((score.value / totalQuestions.value) * 100),
   )
 
-  // --- actions ---
   function startQuiz(newCategoryId) {
     const player = usePlayerStore()
     categoryId.value = newCategoryId
@@ -39,7 +34,6 @@ export const useQuizStore = defineStore('quiz', () => {
     status.value = 'playing'
   }
 
-  // selectedIndex = null znamená, že hráčovi vypršal čas
   function answerQuestion(selectedIndex) {
     if (status.value !== 'playing' || isAnswered.value) return
     const question = currentQuestion.value

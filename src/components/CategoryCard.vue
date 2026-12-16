@@ -1,5 +1,4 @@
 <script setup>
-// Kartička kategórie – zobrazí údaje cez props a pri kliknutí pošle udalosť `select` rodičovi
 defineProps({
   category: {
     type: Object,

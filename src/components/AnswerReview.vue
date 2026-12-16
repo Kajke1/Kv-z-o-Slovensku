@@ -1,5 +1,4 @@
 <script setup>
-// Prehľad všetkých otázok po skončení kvízu – ktorá odpoveď bola správna a čo hráč zvolil
 defineProps({
   questions: {
     type: Array,

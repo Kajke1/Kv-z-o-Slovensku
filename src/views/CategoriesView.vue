@@ -10,7 +10,6 @@ const router = useRouter()
 const player = usePlayerStore()
 const results = useResultsStore()
 
-// v kvíze bude toľko otázok, koľko si hráč nastavil, najviac však koľko ich kategória má
 function questionsInQuiz(categoryId) {
   return Math.min(countQuestions(categoryId), player.questionCount)
 }

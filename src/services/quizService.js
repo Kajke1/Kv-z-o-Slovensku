@@ -1,9 +1,6 @@
-// Čisté (pure) funkcie na prácu s otázkami – nemajú žiadne vedľajšie efekty,
-// preto sa ľahko testujú a dajú sa použiť kdekoľvek v aplikácii.
 import { questions } from '@/data/questions'
 import { allCategories } from '@/data/categories'
 
-// Fisher–Yates zamiešanie – vráti NOVÉ pole, pôvodné nemení
 export function shuffle(array) {
   const result = [...array]
   for (let i = result.length - 1; i > 0; i--) {
@@ -26,8 +23,6 @@ export function countQuestions(categoryId) {
   return getQuestionsByCategory(categoryId).length
 }
 
-// Vyberie `count` náhodných otázok a zamieša aj poradie odpovedí.
-// Správnu odpoveď si pamätáme cez jej text, takže po zamiešaní prepočítame index.
 export function prepareQuestions(categoryId, count) {
   const selected = shuffle(getQuestionsByCategory(categoryId)).slice(0, count)
 
@@ -42,7 +37,6 @@ export function prepareQuestions(categoryId, count) {
   })
 }
 
-// Hodnotenie výsledku podľa percent
 export function getRating(percent) {
   if (percent === 100) return { title: 'Výborne, všetko správne', text: 'Si skutočný znalec Slovenska.' }
   if (percent >= 80) return { title: 'Veľmi dobre', text: 'Slovensko poznáš naozaj dobre.' }

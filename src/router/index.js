@@ -3,8 +3,6 @@ import HomeView from '@/views/HomeView.vue'
 import { useQuizStore } from '@/stores/quizStore'
 import { getCategoryById } from '@/services/quizService'
 
-// Hash história (/#/kategorie) – na GitHub Pages funguje bez ďalšieho nastavovania servera,
-// aj pri obnovení stránky (F5) na podstránke.
 const routes = [
   {
     path: '/',
@@ -15,7 +13,6 @@ const routes = [
   {
     path: '/kategorie',
     name: 'categories',
-    // lazy loading – podstránka sa stiahne až keď ju používateľ otvorí
     component: () => import('@/views/CategoriesView.vue'),
     meta: { title: 'Kategórie' },
   },
@@ -23,7 +20,7 @@ const routes = [
     path: '/kviz/:categoryId',
     name: 'quiz',
     component: () => import('@/views/QuizView.vue'),
-    props: true, // parameter z URL príde do komponentu ako prop
+    props: true,
     meta: { title: 'Kvíz' },
     beforeEnter: (to) => {
       if (!getCategoryById(to.params.categoryId)) {
@@ -38,7 +35,6 @@ const routes = [
     component: () => import('@/views/ResultView.vue'),
     meta: { title: 'Výsledok' },
     beforeEnter: () => {
-      // na výsledok sa dá ísť iba po dokončení kvízu
       const quiz = useQuizStore()
       return quiz.status === 'finished' ? true : { name: 'home' }
     },

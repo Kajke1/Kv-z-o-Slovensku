@@ -12,7 +12,6 @@ import ScoreTable from '@/components/ScoreTable.vue'
 const player = usePlayerStore()
 const results = useResultsStore()
 
-// storeToRefs zachová reaktivitu, takže môžeme použiť v-model priamo na stav v store
 const { name, timerEnabled, questionCount } = storeToRefs(player)
 const { history, totalGames, averagePercent, bestPercent } = storeToRefs(results)
 

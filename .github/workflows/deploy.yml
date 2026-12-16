@@ -1,4 +1,3 @@
-# Automatické nasadenie na GitHub Pages pri každom pushi do vetvy main
 name: Deploy na GitHub Pages
 
 on:

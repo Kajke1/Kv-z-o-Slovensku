@@ -1,5 +1,4 @@
 <script setup>
-// Jedna možnosť odpovede. Stav (správna/nesprávna/...) určuje rodič cez prop `state`.
 defineProps({
   text: {
     type: String,

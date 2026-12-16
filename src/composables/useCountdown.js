@@ -1,5 +1,3 @@
-// Composable pre odpočítavanie času (Composition API).
-// Dá sa použiť v ľubovoľnom komponente: const { remaining, start, stop } = useCountdown(20, onTimeout)
 import { ref, onUnmounted } from 'vue'
 
 export function useCountdown(seconds, onFinish) {
@@ -28,7 +26,6 @@ export function useCountdown(seconds, onFinish) {
     }, 1000)
   }
 
-  // pri opustení stránky časovač vždy zastavíme, aby nebežal v pozadí
   onUnmounted(stop)
 
   return { remaining, running, start, stop }

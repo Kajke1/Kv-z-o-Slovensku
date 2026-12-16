@@ -1,12 +1,4 @@
-// Databáza otázok. Každá otázka obsahuje:
-//  id        – unikátny identifikátor
-//  category  – id kategórie (z categories.js)
-//  question  – text otázky
-//  answers   – 4 možnosti
-//  correct   – index správnej odpovede v poli answers
-//  fact      – zaujímavosť, ktorá sa zobrazí po zodpovedaní
 export const questions = [
-  // ---------- GEOGRAFIA ----------
   {
     id: 'geo-1',
     category: 'geografia',
@@ -72,7 +64,6 @@ export const questions = [
     fact: 'Vysoké Tatry sú najvyšším pohorím Slovenska a jedinými veľhorami na jeho území.',
   },
 
-  // ---------- HISTÓRIA ----------
   {
     id: 'his-1',
     category: 'historia',
@@ -138,7 +129,6 @@ export const questions = [
     fact: 'Štefánik bol astronóm, generál francúzskej armády a spoluzakladateľ Česko-Slovenska.',
   },
 
-  // ---------- KULTÚRA A TRADÍCIE ----------
   {
     id: 'kul-1',
     category: 'kultura',
@@ -204,7 +194,6 @@ export const questions = [
     fact: 'Hájnikova žena je epická báseň P. O. Hviezdoslava, ktorá vyšla v rokoch 1884 – 1886.',
   },
 
-  // ---------- PRÍRODA ----------
   {
     id: 'pri-1',
     category: 'priroda',
@@ -270,7 +259,6 @@ export const questions = [
     fact: 'Národný park Slovenský kras bol vyhlásený v roku 2002.',
   },
 
-  // ---------- ŠPORT ----------
   {
     id: 'spo-1',
     category: 'sport',
@@ -336,7 +324,6 @@ export const questions = [
     fact: 'Ondrej Nepela vyhral krasokorčuľovanie na ZOH 1972 v japonskom Sappore.',
   },
 
-  // ---------- GASTRONÓMIA ----------
   {
     id: 'gas-1',
     category: 'gastronomia',

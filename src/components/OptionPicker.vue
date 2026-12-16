@@ -1,5 +1,4 @@
 <script setup>
-// Výber jednej z možností (radio tlačidlá) s podporou v-model
 defineProps({
   modelValue: {
     type: [String, Number],
@@ -21,7 +20,6 @@ defineProps({
 
 const emit = defineEmits(['update:modelValue'])
 
-// posielame pôvodnú hodnotu z poľa options (číslo zostane číslom, nie textom)
 function onChange(option) {
   emit('update:modelValue', option)
 }

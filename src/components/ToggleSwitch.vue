@@ -1,5 +1,4 @@
 <script setup>
-// Zaškrtávacie políčko s podporou v-model
 defineProps({
   modelValue: {
     type: Boolean,

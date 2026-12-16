@@ -1,5 +1,4 @@
 <script setup>
-// Tabuľka výsledkov – použitá v rebríčku aj na domovskej stránke (posledné hry)
 import { computed } from 'vue'
 
 const props = defineProps({

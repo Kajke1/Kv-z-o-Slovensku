@@ -1,4 +1,3 @@
-// Zoznam kategórií kvízu. Každá kategória má unikátne id, ktoré sa používa v URL (/kviz/:categoryId).
 export const categories = [
   {
     id: 'geografia',
@@ -32,7 +31,6 @@ export const categories = [
   },
 ]
 
-// Špeciálna kategória – náhodný mix otázok zo všetkých kategórií
 export const mixCategory = {
   id: 'mix',
   name: 'Náhodný mix',

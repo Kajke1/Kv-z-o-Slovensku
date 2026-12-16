@@ -1,5 +1,4 @@
 <script setup>
-// Zobrazenie zostávajúceho času na otázku
 import { computed } from 'vue'
 
 const props = defineProps({

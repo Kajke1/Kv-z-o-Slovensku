@@ -1,5 +1,4 @@
 <script setup>
-// Hlavička s navigáciou medzi podstránkami (Vue Router)
 import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { usePlayerStore } from '@/stores/playerStore'
@@ -69,7 +68,6 @@ function closeMenu() {
   border-bottom: 1px solid var(--border);
 }
 
-/* tenký pruh vo farbách vlajky */
 .app-header__stripe {
   height: 4px;
   background: linear-gradient(to bottom, #fff 0 33%, var(--blue) 33% 66%, var(--red) 66%);

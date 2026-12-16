@@ -1,5 +1,4 @@
 <script setup>
-// Univerzálne tlačidlo. Ak dostane prop `to`, vykreslí sa ako RouterLink, inak ako <button>.
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 

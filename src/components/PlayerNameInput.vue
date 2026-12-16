@@ -1,5 +1,4 @@
 <script setup>
-// Vlastný komponent podporujúci v-model (prop modelValue + udalosť update:modelValue)
 defineProps({
   modelValue: {
     type: String,

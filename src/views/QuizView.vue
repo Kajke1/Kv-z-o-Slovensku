@@ -22,7 +22,6 @@ const router = useRouter()
 const quiz = useQuizStore()
 const player = usePlayerStore()
 
-// keď vyprší čas, zaznamenáme odpoveď null (= nesprávne)
 const timer = useCountdown(TIME_LIMIT, () => quiz.answerQuestion(null))
 
 const answeredCount = computed(() => quiz.answers.length)
@@ -45,7 +44,6 @@ function onNext() {
   }
 }
 
-// klávesové skratky: 1–4 alebo A–D = odpoveď, Enter = ďalšia otázka
 function onKeydown(event) {
   if (quiz.status !== 'playing') return
   if (!quiz.isAnswered) {
@@ -58,7 +56,6 @@ function onKeydown(event) {
   }
 }
 
-// ak sa zmení kategória v URL (napr. "Hrať znova" s inou kategóriou), spustíme nový kvíz
 watch(
   () => props.categoryId,
   (categoryId) => {
@@ -71,7 +68,6 @@ watch(
 onMounted(() => window.addEventListener('keydown', onKeydown))
 onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 
-// ak hráč odíde uprostred kvízu, rozohraný kvíz zahodíme
 onBeforeRouteLeave(() => {
   if (quiz.status === 'playing') quiz.resetQuiz()
 })

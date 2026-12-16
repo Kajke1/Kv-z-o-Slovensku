@@ -1,6 +1,4 @@
 <script setup>
-// Karta s otázkou. Komponent nemení stav aplikácie sám – iba pošle udalosť `answer`
-// a rodič (QuizView) zavolá akciu v Pinia store. (props dole, emit hore)
 import { computed } from 'vue'
 import AnswerOption from './AnswerOption.vue'
 
@@ -17,7 +15,6 @@ const props = defineProps({
     type: Number,
     required: true,
   },
-  // odpoveď hráča: null = ešte neodpovedal, inak objekt { selected, correct }
   answer: {
     type: Object,
     default: null,

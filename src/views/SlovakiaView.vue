@@ -1,5 +1,4 @@
 <script setup>
-// Základné údaje o Slovensku (overené k decembru 2026)
 const facts = [
   { label: 'Hlavné mesto', value: 'Bratislava' },
   { label: 'Rozloha', value: '49 035 km²' },
