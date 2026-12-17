@@ -63,7 +63,6 @@ const COUNT_OPTIONS = [5, 8, 10]
         <ol>
           <li>Vyber si kategóriu alebo náhodné otázky.</li>
           <li>Na každú otázku sú 4 možnosti, správna je vždy jedna.</li>
-          <li>Odpovedať môžeš myšou alebo klávesmi 1 – 4.</li>
           <li>Na konci uvidíš výsledok a prehľad odpovedí.</li>
         </ol>
         <p class="home__note">

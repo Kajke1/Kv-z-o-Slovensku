@@ -1,5 +1,5 @@
 <script setup>
-import { computed, watch, onMounted, onUnmounted } from 'vue'
+import { computed, watch } from 'vue'
 import { useRouter, onBeforeRouteLeave } from 'vue-router'
 import { useQuizStore } from '@/stores/quizStore'
 import { usePlayerStore } from '@/stores/playerStore'
@@ -44,18 +44,6 @@ function onNext() {
   }
 }
 
-function onKeydown(event) {
-  if (quiz.status !== 'playing') return
-  if (!quiz.isAnswered) {
-    const keys = ['1', '2', '3', '4']
-    const letters = ['a', 'b', 'c', 'd']
-    const index = Math.max(keys.indexOf(event.key), letters.indexOf(event.key.toLowerCase()))
-    if (index !== -1 && index < quiz.currentQuestion.answers.length) onAnswer(index)
-  } else if (event.key === 'Enter') {
-    onNext()
-  }
-}
-
 watch(
   () => props.categoryId,
   (categoryId) => {
@@ -64,9 +52,6 @@ watch(
   },
   { immediate: true },
 )
-
-onMounted(() => window.addEventListener('keydown', onKeydown))
-onUnmounted(() => window.removeEventListener('keydown', onKeydown))
 
 onBeforeRouteLeave(() => {
   if (quiz.status === 'playing') quiz.resetQuiz()
@@ -120,9 +105,6 @@ onBeforeRouteLeave(() => {
           {{ quiz.isLastQuestion ? 'Zobraziť výsledok' : 'Ďalšia otázka' }}
         </BaseButton>
       </div>
-      <p class="quiz__hint">
-        Klávesy: 1 – 4 odpoveď, Enter ďalšia otázka.
-      </p>
     </div>
   </div>
 </template>
@@ -152,11 +134,5 @@ onBeforeRouteLeave(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-}
-
-.quiz__hint {
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--muted);
 }
 </style>
